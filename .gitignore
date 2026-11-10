@@ -1,0 +1,10 @@
+# dataset (12 GB) and raw archive stay out of git
+Lemon/
+citrus_dataset_raw.zip
+*.zip
+# generated
+results/figures/*.png
+results/figures/*.pdf
+__pycache__/
+*.pyc
+.venv/

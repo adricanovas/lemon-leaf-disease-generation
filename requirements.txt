@@ -1,0 +1,9 @@
+# CPU audit only (no GPU needed)
+numpy>=2.0
+pandas>=2.2
+scikit-learn>=1.5
+pillow>=10.0
+# cluster / generation stack (install separately, needs a GPU)
+# torch>=2.4
+# diffusers>=0.30
+# accelerate, peft
