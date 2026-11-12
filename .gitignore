@@ -3,8 +3,15 @@ Lemon/
 citrus_dataset_raw.zip
 *.zip
 # generated
+gen/
+masks/
 results/figures/*.png
 results/figures/*.pdf
+logs/*.out
+logs/*.err
 __pycache__/
 *.pyc
 .venv/
+
+# traspaso de sesiones de Hermes (nunca se commitea)
+HREADME.md

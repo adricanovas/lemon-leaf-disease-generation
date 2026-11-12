@@ -179,18 +179,20 @@ El desbalance de LLD no es "faltan imágenes de la cola", es **"faltan combinaci
 
 ### 5.6 El formato no es cosmético: JPEG y RAW como atributos de adquisición
 
-Comprobado sobre los propios ficheros: LLD es **100% JPEG** (1.863 `.jpg`, ningún RAW ni PNG en `images/` ni en `rename_log.csv`), y **las tablas de cuantización JPEG no son iguales entre dispositivos**. Muestreando 6 imágenes por clase y dispositivo del segmento DQT (marcador `FFDB`):
+Comprobado sobre los propios ficheros: LLD es **100% JPEG** (1.863 `.jpg`, ningún RAW ni PNG en `images/` ni en `rename_log.csv`), y **las tablas de cuantización JPEG no son iguales entre dispositivos**. Parseando el segmento DQT (marcador `FFDB`) de **las 1.863 imágenes** (`src/audit/jpeg_dqt.py`, resultados en `results/tables/jpeg_quality.csv`):
 
-| Dispositivo | Paso del coeficiente DC (tabla de luminancia) | Calidad JPEG estimada |
-| :--- | :--- | :--- |
-| M — Google Pixel 9 | 6,8 | ≈ Q79 |
-| C — Sony RX100 VII | 1,0 | ≈ Q97 |
+| Dispositivo | n | Paso del coeficiente DC (tabla de luminancia) | Calidad JPEG (IJG) | Tablas distintas |
+| :--- | ---: | ---: | ---: | ---: |
+| M — Google Pixel 9 | 595 | 3 | **Q95** | 1 |
+| C — Sony RX100 VII | 1.268 | 1 | **Q100** | 1 |
+
+Cada dispositivo usa **una única** tabla de cuantización en todas sus imágenes (q_luma es constante por dispositivo). Una versión anterior de esta tabla citaba Q79 para M y Q97 para C a partir de 6 imágenes por clase; esos valores estaban mal estimados y quedan corregidos por el parseo exhaustivo.
 
 No hay ni una imagen de Pixel con tabla de Sony ni al revés: **la calidad de compresión está perfectamente confundida con el dispositivo**, y el dispositivo está confundido con la clase (Cotonet 225/225 Sony; Aphid 95/131 y Healthy 323/466 Pixel). Un clasificador puede estimar el nivel de compresión en dos estadísticos y usarlo como proxy de la etiqueta. Este atributo **no está registrado en `metadata.csv`** y es tan informativo como la luminancia o la nitidez.
 
 Consecuencias operativas:
 
-- **PNG no es una línea de investigación, es una decisión de fontanería.** Hay que generar y almacenar en PNG/float para no acumular doble compresión y para conservar máscaras alfa, pero el sintético debe **re-codificarse con el codificador del dispositivo objetivo** (Q79 si imita a M, Q97 si imita a C). Si no, el sintético lleva una firma de compresión distinta de la real y un detector trivial separa real de sintético, con lo que el clasificador aprende "compresión = sintético".
+- **PNG no es una línea de investigación, es una decisión de fontanería.** Hay que generar y almacenar en PNG/float para no acumular doble compresión y para conservar máscaras alfa, pero el sintético debe **re-codificarse con el codificador del dispositivo objetivo** (Q95 si imita a M, Q100 si imita a C). Si no, el sintético lleva una firma de compresión distinta de la real y un detector trivial separa real de sintético, con lo que el clasificador aprende "compresión = sintético".
 - **RAW sí es una línea de investigación**, pero no como formato de salida: como *espacio de generación*. La imagen observada es `JPEG(ISP(RAW))`; el confundidor de dispositivo de este dataset es en buena parte un confundidor de ISP y de codificación. Generar en espacio lineal no procesado permite controlar iluminante, exposición, balance de blancos y ruido de sensor con semántica física, y permite **canonicalizar** los dos dispositivos a un espacio común (desprocesado / ISP inverso) antes de clasificar. Precedentes directos: desprocesado para aprender en RAW (Brooks et al., arXiv:1811.11127), RAW-to-RAW aprendido (Zamir et al., arXiv:2003.07761; Perevozchikov et al., arXiv:2404.10700), ISP inverso paramétrico (Kim et al., arXiv:2312.13313) y —lo más relevante— aumento en dominio RAW con ruido modelado que mejora el reconocimiento en condiciones diversas (Yoshimura et al., arXiv:2210.16046).
 - **Límite duro:** el RAW no se puede recuperar de un JPEG; el ISP inverso es un problema mal planteado y sólo aproximable con un prior aprendido. Una línea RAW exige una **campaña pareada** (mismas hojas, RAW + JPEG, ambos dispositivos): el Sony RX100 VII dispara RAW y el Pixel 9 guarda DNG en modo Pro. ~200–300 hojas en una sesión resuelven el problema, pero hay que agendarlo con la próxima campaña de campo: las hojas no se conservan.
 
@@ -198,7 +200,7 @@ Escalera de ambición, para no reventar el plazo del conference paper:
 
 | Nivel | Qué añade | Datos nuevos | Coste | Valor |
 | :--- | :--- | :--- | :--- | :--- |
-| **L0** | Medir cuánto de la brecha de dispositivo explica la compresión sola (re-comprimir Sony a Q79, re-codificar Pixel a Q97) y generar el sintético con el codificador del dispositivo objetivo | No | 1–2 días | Alto: ablation barata y muy citable |
+| **L0** | Medir cuánto de la brecha de dispositivo explica la compresión sola (re-comprimir Sony a Q95, re-codificar Pixel a Q100) y generar el sintético con el codificador del dispositivo objetivo | No | 1–2 días | Alto: ablation barata y muy citable |
 | **L1** | Desprocesado / canonicalización ISP de ambos dispositivos; medir el confound gap antes y después; generar en espacio lineal y comparar con generación en sRGB | Sesión pareada | 2–3 semanas | Muy alto: es la contribución novedosa |
 | **L2** | Síntesis a nivel de sensor: modelo de ruido Poisson-Gauss + simulación de ISP + randomización de dispositivo | Sesión pareada amplia | 1–2 meses | Paper propio (revista), no workshop |
 

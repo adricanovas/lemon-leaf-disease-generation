@@ -1,0 +1,2 @@
+n,n_classes,model,accuracy,macro_f1,balanced_acc
+1711,11,resnet18-imagenet,0.8702513150204558,0.6834800615539681,0.6830547802167966

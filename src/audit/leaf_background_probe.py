@@ -32,6 +32,8 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import LinearSVC
 
+from pathlib import Path
+
 from common import CLASS_ORDER, IMG_ROOT, OUT, SHORT, load_meta, md_table
 
 
@@ -71,8 +73,14 @@ def feats(x: np.ndarray) -> np.ndarray:
     return np.concatenate([small, hist, mh]).astype(np.float32)
 
 
-def conditions(a: np.ndarray):
-    leaf = leaf_mask(a)
+def load_mask(path, shape) -> np.ndarray:
+    """Máscara externa (SAM) llevada al frame del probe por vecino más cercano."""
+    m = Image.open(path).convert("L").resize((shape[1], shape[0]), Image.NEAREST)
+    return np.asarray(m) > 127
+
+
+def conditions(a: np.ndarray, leaf: np.ndarray | None = None):
+    leaf = leaf_mask(a) if leaf is None else leaf
     note = note_mask(a)
     bg = ~(leaf | note)
     bg_colour = a[bg].mean(0) if bg.any() else np.array([255, 255, 255], np.float32)
@@ -88,6 +96,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--long", type=int, default=192)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--masks", default="", help="directorio de máscaras SAM (masks/leaf)")
+    ap.add_argument("--tag", default="", help="sufijo de los ficheros de salida")
     args = ap.parse_args()
 
     meta = load_meta()
@@ -96,9 +106,16 @@ def main() -> None:
 
     X = {"full": [], "leaf_only": [], "bg_only": []}
     y, leaf_frac, bg_frac = [], [], []
+    n_masks_used = 0
     for rec in meta.itertuples():
         a = load_arrays(IMG_ROOT.parent / rec.relative_path, args.long)
-        leaf_only, bg_only, lf, bf = conditions(a)
+        leaf = None
+        if args.masks:
+            mp = Path(args.masks) / f"{rec.image_id}.png"
+            if mp.exists():
+                leaf = load_mask(mp, a.shape[:2])
+                n_masks_used += 1
+        leaf_only, bg_only, lf, bf = conditions(a, leaf)
         X["full"].append(feats(a))
         X["leaf_only"].append(feats(leaf_only))
         X["bg_only"].append(feats(bg_only))
@@ -110,7 +127,7 @@ def main() -> None:
                         "leaf_fraction": leaf_frac, "bg_fraction": bg_frac})
     seg.to_csv(tdir / "segmentation_stats.csv", index=False)
 
-    rows, pcrec = [], {}
+    rows, pcrec, pred_rows = [], {}, []
     skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=args.seed)
     for cond, feats_ in X.items():
         Xm = np.vstack(feats_)
@@ -128,15 +145,19 @@ def main() -> None:
             "macro_recall": recall_score(y, pred, average="macro", zero_division=0),
         })
         pcrec[cond] = recall_score(y, pred, average=None, labels=CLASS_ORDER, zero_division=0)
+        pred_rows.append(pd.DataFrame({"image_id": meta.image_id.values, "condition": cond,
+                                       "true": y, "pred": pred}))
 
+    pd.concat(pred_rows).to_csv(tdir / f"leaf_background{args.tag}_preds.csv", index=False)
     res = pd.DataFrame(rows)
-    res.to_csv(tdir / "leaf_background.csv", index=False)
+    res.to_csv(tdir / f"leaf_background{args.tag}.csv", index=False)
     pc = pd.DataFrame({"class": [SHORT[c] for c in CLASS_ORDER], **pcrec})
-    pc.round(3).to_csv(tdir / "leaf_background_per_class.csv", index=False)
-    md = ["Chance 9.1 %, majority 25.0 %. Margins: a colour-heuristic leaf mask, so the\n"
-          "background-only number is a LOWER bound for a proper segmentation.\n",
+    pc.round(3).to_csv(tdir / f"leaf_background{args.tag}_per_class.csv", index=False)
+    src = (f"Máscara SAM 2 ({n_masks_used}/{len(meta)} imágenes).\n" if args.masks
+           else "Máscara de color (cota inferior).\n")
+    md = ["Chance 9.1 %, majority 25.0 %.\n", src,
           md_table(res), "", md_table(pc.round(3))]
-    (tdir / "leaf_background.md").write_text("\n".join(md))
+    (tdir / f"leaf_background{args.tag}.md").write_text("\n".join(md))
 
     print(res.round(4).to_string(index=False))
     print()

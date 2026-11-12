@@ -1,0 +1,12 @@
+class,full,note_masked
+Healthy,0.972,0.981
+Thrips,0.89,0.956
+RedMite,0.96,0.968
+Cotonet,0.991,0.96
+Aphid,0.954,0.954
+Mg,0.859,0.797
+Fe,0.722,0.704
+LeafMiner,0.817,0.817
+N,0.622,0.568
+Mn,0.362,0.383
+Zn,0.2,0.2

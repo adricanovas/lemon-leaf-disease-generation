@@ -49,7 +49,7 @@ def prep(meta: pd.DataFrame) -> pd.DataFrame:
 def fit_predict(train: pd.DataFrame, test: pd.DataFrame, feats: list[str]):
     clf = HistGradientBoostingClassifier(
         categorical_features=[f for f in feats if f in METADATA_FEATS],
-        max_iter=300, learning_rate=0.06, max_leaf_nodes=31,
+        max_iter=150, learning_rate=0.06, max_leaf_nodes=31,
         l2_regularization=1.0, random_state=SEED,
     )
     clf.fit(train[feats], train["y"])
@@ -75,7 +75,7 @@ def main() -> None:
     df = prep(meta)
     tdir = OUT / "tables"
 
-    rows, per_class = [], []
+    rows, per_class, pred_rows = [], [], []
     for name, feats in FEATS.items():
         for scheme in ("random5", "loco"):
             preds = pd.Series(index=df.index, dtype=object)
@@ -94,6 +94,9 @@ def main() -> None:
             s.update({"model": name, "scheme": scheme,
                       "unseen_labels": len(set(df.y) - set(preds.dropna().astype(str)))})
             rows.append(s)
+            pred_rows.append(pd.DataFrame({
+                "image_id": df.image_id.values, "model": name, "scheme": scheme,
+                "true": df.y.values, "pred": preds.astype(str).values}))
             if scheme == "loco":
                 rec = recall_score(df.y, preds.astype(str), average=None,
                                    labels=CLASS_ORDER, zero_division=0)
@@ -111,6 +114,7 @@ def main() -> None:
                 for cls, r in zip(CLASS_ORDER, rec_r):
                     per_class[-len(CLASS_ORDER) + CLASS_ORDER.index(cls)]["random5_recall"] = r
 
+    pd.concat(pred_rows).to_csv(tdir / "zero_pixel_preds.csv", index=False)
     res = pd.DataFrame(rows)[["model", "scheme", "accuracy", "macro_f1",
                               "balanced_acc", "worst_class_recall"]]
     res.to_csv(tdir / "zero_pixel.csv", index=False)

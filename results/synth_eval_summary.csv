@@ -1,0 +1,163 @@
+arm,target,protocol,ratio,n,acc,acc_sd,f1,f1_sd,rec,rec_sd
+copiar-pegar hojas reales,Aphid,loco:C1,0.0,10,0.2667,0.0897,0.2568,0.0922,0.2857,0.2333
+copiar-pegar hojas reales,Aphid,loco:C1,0.5,10,0.2686,0.0716,0.2834,0.0574,0.6,0.1756
+copiar-pegar hojas reales,Aphid,loco:C1,1.0,10,0.2647,0.0608,0.2813,0.0641,0.5571,0.171
+copiar-pegar hojas reales,Aphid,loco:C1,2.0,10,0.2647,0.0491,0.2585,0.0566,0.5714,0.2935
+copiar-pegar hojas reales,Aphid,loco:C2,0.0,10,0.516,0.0825,0.1997,0.0352,0.392,0.2443
+copiar-pegar hojas reales,Aphid,loco:C2,0.5,10,0.5233,0.1373,0.2064,0.0508,0.5727,0.2242
+copiar-pegar hojas reales,Aphid,loco:C2,1.0,10,0.4914,0.0698,0.2004,0.0244,0.5011,0.2654
+copiar-pegar hojas reales,Aphid,loco:C2,2.0,10,0.4783,0.0824,0.1995,0.0196,0.4705,0.1955
+copiar-pegar hojas reales,Aphid,loco:C3,0.0,10,0.3359,0.095,0.3116,0.0561,0.2389,0.2981
+copiar-pegar hojas reales,Aphid,loco:C3,0.5,10,0.188,0.0636,0.2704,0.0342,0.9806,0.0455
+copiar-pegar hojas reales,Aphid,loco:C3,1.0,10,0.2198,0.0988,0.2826,0.0316,0.9944,0.0117
+copiar-pegar hojas reales,Aphid,loco:C3,2.0,10,0.1663,0.0665,0.2562,0.0668,0.9417,0.1496
+copiar-pegar hojas reales,Cotonet,loco:C1,0.0,10,0.2529,0.0787,0.2361,0.0609,,
+copiar-pegar hojas reales,Cotonet,loco:C1,1.0,10,0.2784,0.0841,0.2838,0.074,,
+copiar-pegar hojas reales,Cotonet,loco:C2,0.0,10,0.5265,0.0662,0.2065,0.0201,,
+copiar-pegar hojas reales,Cotonet,loco:C2,1.0,10,0.1035,0.0752,0.1108,0.0572,,
+copiar-pegar hojas reales,Cotonet,loco:C3,0.0,10,0.3369,0.095,0.3096,0.0559,,
+copiar-pegar hojas reales,Cotonet,loco:C3,1.0,10,0.0339,0.0217,0.201,0.0438,,
+copiar-pegar hojas reales,Cotonet,loco:C4,0.0,10,0.4416,0.0249,0.2992,0.0336,,
+copiar-pegar hojas reales,Cotonet,loco:C4,1.0,10,0.3915,0.0784,0.3,0.0529,,
+copiar-pegar hojas reales,Cotonet,loco:C5,0.0,10,0.132,0.0515,0.3489,0.0517,0.0,0.0
+copiar-pegar hojas reales,Cotonet,loco:C5,0.25,10,0.6287,0.1229,0.5288,0.0892,0.844,0.1577
+copiar-pegar hojas reales,Cotonet,loco:C5,0.5,10,0.6791,0.0543,0.4748,0.0643,0.9511,0.0376
+copiar-pegar hojas reales,Cotonet,loco:C5,1.0,10,0.6994,0.0709,0.5281,0.0791,0.9489,0.0768
+copiar-pegar hojas reales,Cotonet,loco:C5,2.0,10,0.6964,0.068,0.5374,0.0787,0.9502,0.0608
+copiar-pegar hojas reales,Cotonet,loco:C5,4.0,10,0.684,0.0713,0.5179,0.0805,0.9498,0.0738
+copiar-pegar hojas reales,Cotonet,random5,0.0,50,0.9601,0.0074,0.8344,0.0205,1.0,0.0
+copiar-pegar hojas reales,Cotonet,random5,1.0,50,0.9597,0.0074,0.8302,0.0118,1.0,0.0
+copiar-pegar hojas reales,LeafMiner,loco:C1,0.0,10,0.2333,0.0748,0.2298,0.073,0.2818,0.1088
+copiar-pegar hojas reales,LeafMiner,loco:C1,0.5,10,0.2471,0.0848,0.2548,0.0585,0.3727,0.1385
+copiar-pegar hojas reales,LeafMiner,loco:C1,1.0,10,0.3196,0.0515,0.3129,0.051,0.5273,0.1703
+copiar-pegar hojas reales,LeafMiner,loco:C1,2.0,10,0.2725,0.0719,0.2631,0.0642,0.4818,0.1289
+copiar-pegar hojas reales,LeafMiner,loco:C2,0.0,10,0.523,0.0636,0.2061,0.0219,0.6897,0.129
+copiar-pegar hojas reales,LeafMiner,loco:C2,0.5,10,0.4785,0.0688,0.1991,0.0226,0.7414,0.0849
+copiar-pegar hojas reales,LeafMiner,loco:C2,1.0,10,0.5061,0.088,0.2071,0.0298,0.7483,0.0906
+copiar-pegar hojas reales,LeafMiner,loco:C2,2.0,10,0.4756,0.116,0.2132,0.0474,0.7655,0.0723
+copiar-pegar hojas reales,LeafMiner,loco:C3,0.0,10,0.3344,0.1048,0.3077,0.0553,0.317,0.1767
+copiar-pegar hojas reales,LeafMiner,loco:C3,0.5,10,0.3419,0.1148,0.3265,0.0772,0.7887,0.1251
+copiar-pegar hojas reales,LeafMiner,loco:C3,1.0,10,0.3433,0.0938,0.3021,0.077,0.7868,0.1358
+copiar-pegar hojas reales,LeafMiner,loco:C3,2.0,10,0.2909,0.0652,0.2751,0.0485,0.8509,0.0968
+copiar-pegar hojas reales,LeafMiner,loco:C4,0.0,10,0.4447,0.0221,0.3059,0.0328,0.6,0.2108
+copiar-pegar hojas reales,LeafMiner,loco:C4,0.5,10,0.4252,0.0352,0.2992,0.0294,0.52,0.253
+copiar-pegar hojas reales,LeafMiner,loco:C4,1.0,10,0.4299,0.0274,0.2844,0.0201,0.48,0.286
+copiar-pegar hojas reales,LeafMiner,loco:C4,2.0,10,0.4181,0.0212,0.282,0.0178,0.58,0.2741
+copiar-pegar hojas reales,LeafMiner,loco:C5,0.0,10,0.1273,0.0601,0.3416,0.0285,0.4167,0.0878
+copiar-pegar hojas reales,LeafMiner,loco:C5,0.5,10,0.1523,0.0714,0.3524,0.078,0.5333,0.0703
+copiar-pegar hojas reales,LeafMiner,loco:C5,1.0,10,0.1196,0.0831,0.298,0.098,0.6,0.1405
+copiar-pegar hojas reales,LeafMiner,loco:C5,2.0,10,0.1493,0.0729,0.3207,0.1016,0.5333,0.0703
+difusión (encuadre completo),Cotonet,loco:C1,0.0,10,0.2451,0.0723,0.2348,0.079,,
+difusión (encuadre completo),Cotonet,loco:C1,1.0,10,0.2176,0.0457,0.2527,0.0454,,
+difusión (encuadre completo),Cotonet,loco:C2,0.0,10,0.5103,0.0781,0.2025,0.0286,,
+difusión (encuadre completo),Cotonet,loco:C2,1.0,10,0.4838,0.0904,0.2059,0.0281,,
+difusión (encuadre completo),Cotonet,loco:C3,0.0,10,0.3354,0.0807,0.3126,0.038,,
+difusión (encuadre completo),Cotonet,loco:C3,1.0,10,0.283,0.1565,0.2978,0.0961,,
+difusión (encuadre completo),Cotonet,loco:C4,0.0,10,0.4433,0.0224,0.2957,0.0349,,
+difusión (encuadre completo),Cotonet,loco:C4,1.0,10,0.4477,0.0184,0.3148,0.0223,,
+difusión (encuadre completo),Cotonet,loco:C5,0.0,10,0.1248,0.0563,0.3507,0.0618,0.0,0.0
+difusión (encuadre completo),Cotonet,loco:C5,0.25,10,0.6399,0.014,0.529,0.0366,0.9982,0.0037
+difusión (encuadre completo),Cotonet,loco:C5,0.5,10,0.6361,0.0064,0.5069,0.0608,1.0,0.0
+difusión (encuadre completo),Cotonet,loco:C5,1.0,10,0.6322,0.0023,0.504,0.0315,1.0,0.0
+difusión (encuadre completo),Cotonet,loco:C5,2.0,10,0.6325,0.0023,0.5189,0.0414,1.0,0.0
+difusión (encuadre completo),Cotonet,loco:C5,4.0,10,0.6331,0.0025,0.5203,0.0516,1.0,0.0
+"difusión (encuadre, 3k pasos)",Cotonet,loco:C1,0.0,10,0.2431,0.0687,0.2269,0.066,,
+"difusión (encuadre, 3k pasos)",Cotonet,loco:C1,1.0,10,0.2157,0.0577,0.2416,0.064,,
+"difusión (encuadre, 3k pasos)",Cotonet,loco:C2,0.0,10,0.5235,0.0695,0.207,0.0221,,
+"difusión (encuadre, 3k pasos)",Cotonet,loco:C2,1.0,10,0.477,0.092,0.2009,0.0264,,
+"difusión (encuadre, 3k pasos)",Cotonet,loco:C3,0.0,10,0.3367,0.0953,0.3149,0.0605,,
+"difusión (encuadre, 3k pasos)",Cotonet,loco:C3,1.0,10,0.278,0.1497,0.3003,0.088,,
+"difusión (encuadre, 3k pasos)",Cotonet,loco:C4,0.0,10,0.4416,0.0271,0.2973,0.0355,,
+"difusión (encuadre, 3k pasos)",Cotonet,loco:C4,1.0,10,0.4468,0.0301,0.3116,0.0295,,
+"difusión (encuadre, 3k pasos)",Cotonet,loco:C5,0.0,10,0.1262,0.0572,0.3341,0.0462,0.0,0.0
+"difusión (encuadre, 3k pasos)",Cotonet,loco:C5,0.25,10,0.6634,0.0395,0.5443,0.0672,0.9973,0.0056
+"difusión (encuadre, 3k pasos)",Cotonet,loco:C5,0.5,10,0.6468,0.0318,0.5282,0.0342,1.0,0.0
+"difusión (encuadre, 3k pasos)",Cotonet,loco:C5,1.0,10,0.6433,0.0236,0.5089,0.058,1.0,0.0
+"difusión (encuadre, 3k pasos)",Cotonet,loco:C5,2.0,10,0.6366,0.0123,0.4997,0.0453,1.0,0.0
+"difusión (encuadre, 3k pasos)",Cotonet,loco:C5,4.0,10,0.641,0.0195,0.5089,0.037,1.0,0.0
+difusión (recortes de hoja),Cotonet,loco:C1,0.0,10,0.2569,0.0787,0.2542,0.0836,,
+difusión (recortes de hoja),Cotonet,loco:C1,1.0,10,0.2078,0.0628,0.2354,0.0641,,
+difusión (recortes de hoja),Cotonet,loco:C2,0.0,10,0.5123,0.062,0.1994,0.0266,,
+difusión (recortes de hoja),Cotonet,loco:C2,1.0,10,0.5278,0.0855,0.2209,0.0402,,
+difusión (recortes de hoja),Cotonet,loco:C3,0.0,10,0.3613,0.0929,0.3283,0.0543,,
+difusión (recortes de hoja),Cotonet,loco:C3,1.0,10,0.3122,0.1803,0.317,0.1036,,
+difusión (recortes de hoja),Cotonet,loco:C4,0.0,10,0.4452,0.0301,0.3091,0.0384,,
+difusión (recortes de hoja),Cotonet,loco:C4,1.0,10,0.4564,0.0205,0.3181,0.0222,,
+difusión (recortes de hoja),Cotonet,loco:C5,0.0,10,0.124,0.0627,0.343,0.0388,0.0,0.0
+difusión (recortes de hoja),Cotonet,loco:C5,0.25,10,0.3848,0.2013,0.4421,0.0718,0.4102,0.3066
+difusión (recortes de hoja),Cotonet,loco:C5,0.5,10,0.524,0.1188,0.4509,0.1117,0.6551,0.131
+difusión (recortes de hoja),Cotonet,loco:C5,1.0,10,0.4463,0.1799,0.4761,0.1017,0.5676,0.2663
+difusión (recortes de hoja),Cotonet,loco:C5,2.0,10,0.4678,0.1862,0.4845,0.125,0.596,0.2495
+difusión (recortes de hoja),Cotonet,loco:C5,4.0,10,0.4788,0.1678,0.4919,0.1011,0.6036,0.2205
+difusión (recortes de hoja),Cotonet,random5,0.0,50,0.9601,0.0073,0.8336,0.021,1.0,0.0
+difusión (recortes de hoja),Cotonet,random5,1.0,50,0.9587,0.0064,0.8311,0.0221,1.0,0.0
+"difusión (recortes, reales recortados)",Cotonet,loco:C1,0.0,10,0.402,0.0553,0.3982,0.0566,,
+"difusión (recortes, reales recortados)",Cotonet,loco:C1,1.0,10,0.382,0.0405,0.3732,0.0396,,
+"difusión (recortes, reales recortados)",Cotonet,loco:C2,0.0,10,0.5182,0.0809,0.3914,0.0566,,
+"difusión (recortes, reales recortados)",Cotonet,loco:C2,1.0,10,0.5015,0.0579,0.4198,0.0341,,
+"difusión (recortes, reales recortados)",Cotonet,loco:C3,0.0,10,0.4706,0.0748,0.3931,0.0557,,
+"difusión (recortes, reales recortados)",Cotonet,loco:C3,1.0,10,0.4658,0.0393,0.4124,0.0309,,
+"difusión (recortes, reales recortados)",Cotonet,loco:C4,0.0,10,0.4181,0.0243,0.3447,0.028,,
+"difusión (recortes, reales recortados)",Cotonet,loco:C4,1.0,10,0.4247,0.0223,0.3473,0.023,,
+"difusión (recortes, reales recortados)",Cotonet,loco:C5,0.0,10,0.276,0.0201,0.4945,0.0477,0.0,0.0
+"difusión (recortes, reales recortados)",Cotonet,loco:C5,0.25,10,0.6644,0.065,0.6879,0.0505,0.6571,0.1055
+"difusión (recortes, reales recortados)",Cotonet,loco:C5,0.5,10,0.6906,0.0652,0.7004,0.0458,0.7062,0.0916
+"difusión (recortes, reales recortados)",Cotonet,loco:C5,1.0,10,0.6831,0.1038,0.6624,0.0802,0.6996,0.1768
+"difusión (recortes, reales recortados)",Cotonet,loco:C5,2.0,10,0.6768,0.1048,0.6666,0.0773,0.6812,0.1752
+"difusión (recortes, reales recortados)",Cotonet,loco:C5,4.0,10,0.6801,0.1027,0.6653,0.07,0.6969,0.1699
+inpainting (fondo real),Cotonet,loco:C1,0.0,10,0.2412,0.0745,0.2386,0.0775,,
+inpainting (fondo real),Cotonet,loco:C1,1.0,10,0.2216,0.071,0.2556,0.061,,
+inpainting (fondo real),Cotonet,loco:C2,0.0,10,0.5259,0.0732,0.2092,0.0227,,
+inpainting (fondo real),Cotonet,loco:C2,1.0,10,0.0812,0.0554,0.0859,0.0232,,
+inpainting (fondo real),Cotonet,loco:C3,0.0,10,0.3406,0.0987,0.3125,0.0612,,
+inpainting (fondo real),Cotonet,loco:C3,1.0,10,0.0333,0.0132,0.2219,0.0437,,
+inpainting (fondo real),Cotonet,loco:C4,0.0,10,0.4485,0.0263,0.3101,0.0402,,
+inpainting (fondo real),Cotonet,loco:C4,1.0,10,0.3956,0.0521,0.277,0.04,,
+inpainting (fondo real),Cotonet,loco:C5,0.0,10,0.1182,0.056,0.3488,0.0498,0.0,0.0
+inpainting (fondo real),Cotonet,loco:C5,0.25,10,0.6187,0.0384,0.4974,0.0604,0.9027,0.1123
+inpainting (fondo real),Cotonet,loco:C5,0.5,10,0.6647,0.0427,0.5122,0.0477,0.9809,0.0151
+inpainting (fondo real),Cotonet,loco:C5,1.0,10,0.6433,0.0401,0.4857,0.0717,0.96,0.07
+inpainting (fondo real),Cotonet,loco:C5,2.0,10,0.63,0.0535,0.4803,0.0613,0.9569,0.0816
+inpainting (fondo real),Cotonet,loco:C5,4.0,10,0.6361,0.0542,0.4842,0.0555,0.9547,0.0899
+inpainting (fondo real),Cotonet,random5,0.0,50,0.9598,0.0077,0.834,0.021,1.0,0.0
+inpainting (fondo real),Cotonet,random5,1.0,50,0.9575,0.0084,0.8278,0.0195,1.0,0.0
+mixup,Aphid,loco:C1,1.0,10,0.2235,0.0655,0.1841,0.0452,0.4,0.2841
+mixup,Aphid,loco:C2,1.0,10,0.5123,0.0869,0.1997,0.0343,0.3625,0.266
+mixup,Aphid,loco:C3,1.0,10,0.353,0.1198,0.2928,0.066,0.0972,0.1387
+mixup,LeafMiner,loco:C1,1.0,10,0.2176,0.0616,0.1944,0.0497,0.1818,0.1286
+mixup,LeafMiner,loco:C2,1.0,10,0.5121,0.0866,0.1995,0.0236,0.6931,0.1274
+mixup,LeafMiner,loco:C3,1.0,10,0.3576,0.12,0.3003,0.0821,0.1396,0.1214
+mixup,LeafMiner,loco:C4,1.0,10,0.423,0.0193,0.287,0.0268,0.46,0.2989
+mixup,LeafMiner,loco:C5,1.0,10,0.1848,0.0708,0.3346,0.0753,0.2167,0.1372
+remuestreo de reales,Aphid,loco:C1,0.0,10,0.2569,0.0637,0.2461,0.0669,0.3143,0.2997
+remuestreo de reales,Aphid,loco:C1,0.5,10,0.2529,0.0609,0.2655,0.0551,0.5143,0.1807
+remuestreo de reales,Aphid,loco:C1,1.0,10,0.249,0.0947,0.262,0.0977,0.3571,0.2451
+remuestreo de reales,Aphid,loco:C1,2.0,10,0.2745,0.0768,0.2949,0.0781,0.3857,0.1788
+remuestreo de reales,Aphid,loco:C2,0.0,10,0.5318,0.055,0.2088,0.0269,0.4523,0.2278
+remuestreo de reales,Aphid,loco:C2,0.5,10,0.5072,0.0853,0.2037,0.0302,0.4182,0.1748
+remuestreo de reales,Aphid,loco:C2,1.0,10,0.464,0.0824,0.2041,0.0355,0.5136,0.1682
+remuestreo de reales,Aphid,loco:C2,2.0,10,0.4717,0.0976,0.2081,0.0423,0.5307,0.1469
+remuestreo de reales,Aphid,loco:C3,0.0,10,0.3617,0.1033,0.3218,0.0564,0.2139,0.2492
+remuestreo de reales,Aphid,loco:C3,0.5,10,0.3648,0.1083,0.3305,0.0601,0.15,0.182
+remuestreo de reales,Aphid,loco:C3,1.0,10,0.4015,0.1332,0.3477,0.0801,0.1444,0.1624
+remuestreo de reales,Aphid,loco:C3,2.0,10,0.4306,0.1605,0.3712,0.098,0.1833,0.2306
+remuestreo de reales,LeafMiner,loco:C1,0.0,10,0.2373,0.073,0.2275,0.0773,0.2636,0.1385
+remuestreo de reales,LeafMiner,loco:C1,0.5,10,0.1843,0.078,0.193,0.0748,0.2182,0.1227
+remuestreo de reales,LeafMiner,loco:C1,1.0,10,0.2373,0.0581,0.2472,0.059,0.2636,0.189
+remuestreo de reales,LeafMiner,loco:C1,2.0,10,0.2255,0.0668,0.2213,0.0591,0.2636,0.1738
+remuestreo de reales,LeafMiner,loco:C2,0.0,10,0.5083,0.0722,0.2006,0.0279,0.6897,0.1516
+remuestreo de reales,LeafMiner,loco:C2,0.5,10,0.504,0.0709,0.2085,0.0134,0.7241,0.086
+remuestreo de reales,LeafMiner,loco:C2,1.0,10,0.5296,0.0736,0.2254,0.035,0.7517,0.0842
+remuestreo de reales,LeafMiner,loco:C2,2.0,10,0.5274,0.0705,0.2213,0.0236,0.7414,0.0879
+remuestreo de reales,LeafMiner,loco:C3,0.0,10,0.3357,0.1049,0.3095,0.0595,0.3113,0.1718
+remuestreo de reales,LeafMiner,loco:C3,0.5,10,0.3348,0.1192,0.3081,0.0592,0.266,0.1062
+remuestreo de reales,LeafMiner,loco:C3,1.0,10,0.395,0.1385,0.3391,0.0618,0.2962,0.142
+remuestreo de reales,LeafMiner,loco:C3,2.0,10,0.4078,0.1324,0.3509,0.0693,0.283,0.1431
+remuestreo de reales,LeafMiner,loco:C4,0.0,10,0.4405,0.0229,0.3051,0.0376,0.62,0.2573
+remuestreo de reales,LeafMiner,loco:C4,0.5,10,0.4466,0.0126,0.3253,0.0251,0.54,0.2503
+remuestreo de reales,LeafMiner,loco:C4,1.0,10,0.449,0.0276,0.3103,0.0438,0.52,0.253
+remuestreo de reales,LeafMiner,loco:C4,2.0,10,0.4474,0.0256,0.3087,0.0408,0.52,0.27
+remuestreo de reales,LeafMiner,loco:C5,0.0,10,0.1198,0.0558,0.3296,0.0489,0.4,0.1405
+remuestreo de reales,LeafMiner,loco:C5,0.5,10,0.1446,0.0726,0.3631,0.1246,0.4333,0.0861
+remuestreo de reales,LeafMiner,loco:C5,1.0,10,0.1435,0.0829,0.3329,0.0683,0.5167,0.123
+remuestreo de reales,LeafMiner,loco:C5,2.0,10,0.1388,0.0929,0.3483,0.1121,0.5,0.1111

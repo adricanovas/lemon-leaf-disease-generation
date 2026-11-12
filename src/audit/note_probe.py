@@ -149,6 +149,8 @@ def main() -> None:
     for tr, te in skf.split(X, y):
         clf.fit(X[tr], y[tr])
         pred[te] = clf.predict(X[te])
+    pd.DataFrame({"image_id": ok, "true": y, "pred": pred}).to_csv(
+        tdir / "note_probe_preds.csv", index=False)
     acc = accuracy_score(y, pred)
     rec = recall_score(y, pred, average=None, labels=CLASS_ORDER, zero_division=0)
     per_class = pd.DataFrame({"class": [SHORT[c] for c in CLASS_ORDER], "note_only_recall": rec})
