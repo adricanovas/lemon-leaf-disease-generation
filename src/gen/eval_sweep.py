@@ -23,6 +23,8 @@ import pandas as pd
 import warnings
 from scipy import stats
 
+from summarise_synth import load_dose
+
 warnings.filterwarnings("ignore", category=RuntimeWarning)   # wilcoxon con diffs idénticas
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -85,7 +87,7 @@ def tabla(d: pd.DataFrame, filtro, base_filtro, metrica: str, pareado_por: list[
 
 
 def main() -> None:
-    d = pd.read_csv(T / "synth_dose.csv")
+    d = load_dose(T)  # CSV brutos dose_*.csv, unidos en memoria
     L = ["# Evaluación del barrido de síntesis (10 semillas)\n",
          "Pareado por semilla (y por fold cuando hay varios). `diff` = arma − línea base,",
          "IC 95 % bootstrap de la diferencia media; `d` = Cohen pareado; p de Wilcoxon",

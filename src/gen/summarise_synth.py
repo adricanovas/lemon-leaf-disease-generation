@@ -58,11 +58,15 @@ def parse_name(p: Path) -> tuple[str, str]:
     return arm, target
 
 
-def main() -> None:
+def load_dose(tables: Path = T) -> pd.DataFrame:
+    """Une los CSV de resultados dose_*/baseline_* en memoria (no escribe nada).
+
+    Lo usan main() (tabla resumen) y las figuras, que leen así los resultados brutos.
+    """
     # Sólo el barrido vigente (job arrays del 2026-11-11, 10 semillas). Los CSV sueltos
     # synth_eval_* de las tandas de 1 semilla quedan como histórico y NO se mezclan: sus
     # cifras salen de otra implementación (normalización en CPU) y otra dosis.
-    files = sorted(glob.glob(str(T / "dose_*.csv")) + glob.glob(str(T / "baseline_*.csv")))
+    files = sorted(glob.glob(str(tables / "dose_*.csv")) + glob.glob(str(tables / "baseline_*.csv")))
     skip = set()
     frames = []
     for f in files:
@@ -90,7 +94,11 @@ def main() -> None:
     df = df.sort_values("source")
     df = df.drop_duplicates(subset=["arm", "target", "protocol", "fold", "ratio", "seed"],
                             keep="last")
-    df = df.sort_values(["target", "arm", "protocol", "fold", "ratio", "seed"])
+    return df.sort_values(["target", "arm", "protocol", "fold", "ratio", "seed"])
+
+
+def main() -> None:
+    df = load_dose()
     df.to_csv(T / "synth_dose.csv", index=False)
 
     agg = (df.groupby(["arm", "target", "protocol", "ratio"])

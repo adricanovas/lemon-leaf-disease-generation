@@ -59,14 +59,11 @@ def metrics(df: pd.DataFrame) -> dict:
     return out
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--glob", default="preds_*_f5_*.csv")
-    ap.add_argument("--dirs", nargs="*", default=[str(PREDS)])
-    args = ap.parse_args()
+def load_controls(dirs=(PREDS,), pattern: str = "preds_*_f5_*.csv") -> pd.DataFrame:
+    """Métricas por (brazo, r, semilla) calculadas en memoria desde las predicciones por imagen."""
     rows = []
-    for d in args.dirs:
-        for f in sorted(Path(d).glob(args.glob)):
+    for d in dirs:
+        for f in sorted(Path(d).glob(pattern)):
             m = PAT.search(f.name)
             if not m:
                 continue
@@ -75,8 +72,16 @@ def main() -> None:
                          "ratio": float(m["r"]), "seed": int(m["seed"] or -1),
                          **metrics(pd.read_csv(f))})
     if not rows:
-        raise SystemExit(f"sin predicciones que casen con {args.glob} en {args.dirs}")
-    df = pd.DataFrame(rows)
+        raise SystemExit(f"sin predicciones que casen con {pattern} en {list(dirs)}")
+    return pd.DataFrame(rows)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--glob", default="preds_*_f5_*.csv")
+    ap.add_argument("--dirs", nargs="*", default=[str(PREDS)])
+    args = ap.parse_args()
+    df = load_controls(args.dirs, args.glob)
     df.to_csv(T / "controls.csv", index=False)
 
     cols = ["accuracy", "balanced_acc", "target_recall", "target_precision", "acc_non_target",

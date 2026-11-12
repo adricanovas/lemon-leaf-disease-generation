@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Fig. dosis-respuesta (Cotonet, LOCO C5) y transferencia a la cola (LeafMiner, Aphid).
 
-Entradas: results/tables/synth_dose.csv (src/gen/summarise_synth.py) y
-          results/tables/controls.csv (src/gen/control_analysis.py). Ningún número está escrito a mano.
-Salida:  <paper>/figures/dose_tail.pdf y results/figures/dose_tail.png
+Entradas: los CSV de resultados tal cual salen de los experimentos:
+          results/tables/dose_*.csv (una fila por fold, r y semilla; src/gen/eval_synthetic.py) y
+          results/preds/preds_*_f5_*.csv (predicción por imagen, --dump-preds). Se agregan en
+          memoria con summarise_synth.load_dose y control_analysis.load_controls: no se escribe
+          ningún CSV intermedio y ningún número está escrito a mano.
+Salida:  <paper>/figures/dose_tail.png y results/figures/dose_tail.png
 
 (a) recall de Cotonet frente a la fracción de imágenes NO Cotonet de C5 predichas como Cotonet,
-    r=1, media ± sd de 10 semillas, en el único fold con Cotonet en test (LOCO C5); entrada
-    results/tables/controls.csv (src/gen/control_analysis.py). El recall solo engaña: el 62 %
+    r=1, media ± sd de 10 semillas, en el único fold con Cotonet en test (LOCO C5), calculado
+    desde las predicciones por imagen. El recall solo engaña: el 62 %
     del test de C5 es Cotonet y un modelo que lo predice todo como Cotonet tiene recall 1.
 (b) recall de la clase objetivo a r=1 en LeafMiner y Aphid (folds LOCO con la clase en test), donantes
     sin la campaña de test; la raya negra es el modelo sólo-real (r=0), el mismo para las
@@ -20,13 +23,14 @@ import argparse
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-import numpy as np
-import pandas as pd
 
-from style import ARMS, COL_W, INK, MUTED, TABLES, save, setup
+from style import ARMS, COL_W, INK, MUTED, PREDS, TABLES, save, setup  # añade src/gen al path
+
+from control_analysis import load_controls  # noqa: E402
+from summarise_synth import load_dose  # noqa: E402
 
 TAIL_ARMS = ["copiar-pegar hojas reales", "remuestreo de reales", "mixup"]
-# panel (a): stem de controls.csv -> (etiqueta, color, marcador, desplazamiento x/y en pt, ha)
+# panel (a): stem de preds_<stem>_Cotonet_C5_*.csv -> (etiqueta, color, marcador, desplazamiento x/y en pt, ha)
 SCATTER = {
     "dose_frames":     ("LoRA, full frame", "#eda100", "v", -4, -11, "right"),
     "dose_frames3k":   ("full frame, 3k steps", "#b07a00", "<", -5, 7, "right"),
@@ -41,25 +45,25 @@ TAIL = [("LeafMiner", "Leaf miner"), ("Aphid", "Aphid")]
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--csv", default=str(TABLES / "synth_dose.csv"))
-    ap.add_argument("--controls", default=str(TABLES / "controls.csv"))
+    ap.add_argument("--tables", default=str(TABLES), help="directorio con dose_*.csv")
+    ap.add_argument("--preds", default=str(PREDS), help="directorio con preds_*.csv")
     ap.add_argument("--out-dir", default=None)
     args = ap.parse_args()
     setup()
-    d = pd.read_csv(args.csv)
+    d = load_dose(Path(args.tables))
+    controls = load_controls([Path(args.preds)])
 
     fig, (ax_a, ax_b) = plt.subplots(2, 1, figsize=(COL_W, 4.6),
                                      gridspec_kw={"height_ratios": [1.5, 1], "hspace": 0.55})
 
-    # (a) recall de Cotonet frente a falsos positivos en el resto de C5, r=1 (controls.csv,
-    #     predicciones por imagen). El recall solo engaña: en C5 el 62 % del test es Cotonet.
-    c = pd.read_csv(args.controls)
-    c = c[c.ratio == 1.0].copy()
+    # (a) recall de Cotonet frente a falsos positivos en el resto de C5, r=1 (predicciones
+    #     por imagen). El recall solo engaña: en C5 el 62 % del test es Cotonet.
+    c = controls[controls.ratio == 1.0].copy()
     c["fpr"] = c.fp_to_target / (c.n_test - c.n_target)
     for stem, (lab, col, mk, dx, dy, ha) in SCATTER.items():
         g = c[c.stem == stem]
         if g.empty:
-            raise SystemExit(f"falta {stem} en {args.controls} (src/gen/control_analysis.py)")
+            raise SystemExit(f"faltan predicciones preds_{stem}_* en {args.preds}")
         x, y = g.fpr.mean(), g.target_recall.mean()
         ax_a.errorbar(x, y, xerr=g.fpr.std(), yerr=g.target_recall.std(), color=col, marker=mk,
                       ms=4.5, capsize=1.5, elinewidth=0.7, ls="none", zorder=3,
@@ -71,9 +75,8 @@ def main() -> None:
     ax_a.set_ylim(-0.03, 1.08)
     ax_a.set_xlabel("non-Cotonet C5 test images predicted as Cotonet")
     ax_a.set_ylabel("Cotonet recall")
-    # modelo sólo-real (r=0), del mismo CSV: media sobre todas sus semillas y armas
-    c0 = pd.read_csv(args.controls)
-    c0 = c0[c0.ratio == 0.0]
+    # modelo sólo-real (r=0), de las mismas predicciones: media sobre todas sus semillas y armas
+    c0 = controls[controls.ratio == 0.0]
     x0 = (c0.fp_to_target / (c0.n_test - c0.n_target)).mean()
     y0 = c0.target_recall.mean()
     ax_a.plot([x0], [y0], marker="x", color=MUTED, ms=4, ls="none")
@@ -114,7 +117,7 @@ def main() -> None:
     ax_b.legend(loc="upper center", bbox_to_anchor=(0.5, -0.30), ncol=4, columnspacing=0.8,
                 handlelength=1.4, handletextpad=0.4)
 
-    for p in save(fig, "dose_tail", Path(args.out_dir) if args.out_dir else None):
+    for p in save(fig, "dose_tail", Path(args.out_dir) if args.out_dir else None, dpi=600):
         print(p)
 
 
