@@ -17,7 +17,7 @@ IDX=${2:?falta el índice}
 EPOCHS=${LLD_EPOCHS:-6}
 SEEDS=${LLD_SEEDS:-42 43 44 45 46 47 48 49 50 51}
 BS=${LLD_BS:-64}
-PY=${PY:-$HOME/envs/jupyter-gpu/bin/python}
+PY=${PY:-python3}
 
 DIR_CROPS=gen/samples/cotonet/png
 DIR_FRAMES=gen/samples/frames_cotonet/png

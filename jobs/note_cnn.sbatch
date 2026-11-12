@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=lld-notecnn
 #SBATCH --partition=gpuMin
-#SBATCH --chdir=/slurm/home/adriancr/lemon-leaf-disease-generation
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=16G
 #SBATCH --time=00:20:00
-#SBATCH --output=/slurm/home/adriancr/lemon-leaf-disease-generation/logs/%x-%j.out
+#SBATCH --output=logs/%x-%j.out
 #SBATCH --mail-type=END,FAIL
 #SBATCH --dependency=afterok:34953
 # C1-d en GPU: ResNet18-ImageNet sobre los recortes de la nota a 224 px, 5 folds.

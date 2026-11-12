@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=lld-evalsyn
 #SBATCH --partition=gpuUltra
-#SBATCH --chdir=/slurm/home/adriancr/lemon-leaf-disease-generation
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=32G
 #SBATCH --time=01:30:00
-#SBATCH --output=/slurm/home/adriancr/lemon-leaf-disease-generation/logs/%x-%j.out
+#SBATCH --output=logs/%x-%j.out
 #SBATCH --mail-type=END,FAIL
 # Evaluación de un arma (synth | repeat | mixup) parametrizada por entorno, para no
 # multiplicar .sbatch: se lanza con `--export=ALL` desde jobs/submit_dose.sh.

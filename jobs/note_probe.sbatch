@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=lld-noteprobe
 #SBATCH --partition=cpu
-#SBATCH --chdir=/slurm/home/adriancr/lemon-leaf-disease-generation
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=1G
 #SBATCH --time=00:12:00
-#SBATCH --output=/slurm/home/adriancr/lemon-leaf-disease-generation/logs/%x-%j.out
+#SBATCH --output=logs/%x-%j.out
 #SBATCH --mail-type=END,FAIL
 # C1-d: detección de la nota manuscrita en las 1.863 imágenes + clasificador
 # entrenado SOLO con el recorte de la nota (fuga de etiqueta medida).

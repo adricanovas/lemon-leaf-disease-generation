@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=lld-lorathr
 #SBATCH --partition=gpuUltra
-#SBATCH --chdir=/slurm/home/adriancr/lemon-leaf-disease-generation
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=48G
 #SBATCH --time=02:00:00
-#SBATCH --output=/slurm/home/adriancr/lemon-leaf-disease-generation/logs/%x-%j.out
+#SBATCH --output=logs/%x-%j.out
 #SBATCH --mail-type=END,FAIL
 # LoRA SDXL de Thrips (317 imágenes): la clase grande de la cola, con lesión real
 # (cicatrices plateadas) que sí tiene que aprender el generador.

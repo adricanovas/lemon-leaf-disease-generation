@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=lld-rand
 #SBATCH --partition=gpuMin
-#SBATCH --chdir=/slurm/home/adriancr/lemon-leaf-disease-generation
 #SBATCH --gres=gpu:nvidia_l4:1
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
 #SBATCH --time=01:15:00
 #SBATCH --array=0-2
-#SBATCH --output=/slurm/home/adriancr/lemon-leaf-disease-generation/logs/%x_%A_%a.out
+#SBATCH --output=logs/%x_%A_%a.out
 # El protocolo de la literatura (5-fold estratificado), una tarea por arma (3 armas), ratios 0 y 1.
 # Entrena ResNet18 en GPU (torch/CUDA).
 source jobs/common_prelude.sh

@@ -3,8 +3,8 @@ Lemon/
 citrus_dataset_raw.zip
 *.zip
 # generated
-gen/
-masks/
+/gen/
+/masks/
 results/figures/*.png
 results/figures/*.pdf
 logs/*.out
@@ -13,5 +13,16 @@ __pycache__/
 *.pyc
 .venv/
 
-# traspaso de sesiones de Hermes (nunca se commitea)
+# local session notes
 HREADME.md
+
+# internal working notes and cluster sync (kept locally, not published)
+ESTADO.md
+docs/
+srsync.sh
+logs/
+# superseded results sampled with SDXL base (LoRA not applied); see README
+results/tables/invalid_sdxl_base/
+results/preds/invalid_sdxl_base/
+results/audit_report.md
+results/resources_profile.md

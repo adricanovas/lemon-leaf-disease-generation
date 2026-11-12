@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Cadena de la corrección del LoRA (2026-11-11):
 #   humo con/sin LoRA (sale 1 si no cambia nada) -> re-muestreo de 4 armas -> evaluación (7 tareas)
-# Uso: ./srsync.sh remote 'bash jobs/submit_lorafix.sh'
-# Al terminar: ./srsync.sh pull && .venv/bin/python src/gen/summarise_synth.py && \
+# Uso: bash jobs/submit_lorafix.sh   (from the repo root on the cluster)
+# Al terminar: .venv/bin/python src/gen/summarise_synth.py && \
 #              .venv/bin/python src/gen/eval_sweep.py && bash scripts/make_figures.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."

@@ -35,10 +35,11 @@ PANEL_PX = 420                  # resolución de cada viñeta dentro del PDF
 CLASSES = [("Cotonet", "Mealybug (cotonet)"), ("Thrips", "Thrips"),
            ("RedMite", "Red mite"), ("MagnesiumDeficiency", "Mg deficiency"), ("Healthy", "Healthy")]
 # los directorios *_v2 son el re-muestreo con el LoRA cargado de verdad (src/gen/lora_util.py);
-# los originales son SDXL base y sólo se usan si no hay v2 (el script avisa)
-SYNTH = [("frames_cotonet", "SDXL + LoRA\nfull frame"), ("cotonet", "SDXL + LoRA\nleaf crop"),
-         ("inpaint_cotonet", "LoRA inpainting\non real C1–C4 background"),
-         ("copypaste_cotonet", "copy-paste of a real C5 leaf\non real C1–C4 background")]
+# los originales sin _v2 se muestrearon con SDXL base (LoRA no aplicado) y NO se usan
+# {tgt}: campaña de Cotonet y {bg}: las demás, leídas de Lemon/metadata.csv
+SYNTH = [("frames_cotonet_v2", "SDXL + LoRA\nfull frame"), ("cotonet_v2", "SDXL + LoRA\nleaf crop"),
+         ("inpaint_cotonet_v2", "LoRA inpainting\non real {bg} background"),
+         ("copypaste_cotonet", "copy-paste of a real {tgt} leaf\non real {bg} background")]
 NOTE_C = "#eb6834"
 LEAF_C = "#2a78d6"
 
@@ -109,19 +110,17 @@ def main() -> None:
             half = (max(xs.max() - xs.min(), ys.max() - ys.min()) / 2 + 12) * k
             cotonet_leaf = big.crop((int(cx - half), int(cy - half), int(cx + half), int(cy + half)))
 
-    panels = [(cotonet_leaf, "real Cotonet leaf\n(C5, zoom)")]
+    tgt_camps = sorted(meta[meta.label == "Cotonet"].campaign.unique())
+    bg_camps = sorted(set(meta.campaign) - set(tgt_camps))
+    tgt = "/".join(tgt_camps)
+    bg = f"{bg_camps[0]}–{bg_camps[-1]}" if len(bg_camps) > 1 else bg_camps[0]
+    panels = [(cotonet_leaf, f"real Cotonet leaf\n({tgt}, zoom)")]
     for d, name in SYNTH:
-        if d != "copypaste_cotonet":
-            v2 = sorted((ROOT / "gen/samples" / f"{d}_v2" / "png").glob("*.png"))
-            if v2:
-                d = f"{d}_v2"
-            else:
-                print(f"AVISO: sin gen/samples/{d}_v2; se usa {d} (SDXL base, LoRA no cargado)")
         files = sorted((ROOT / "gen/samples" / d / "png").glob("*.png"))
         if not files:
-            raise SystemExit(f"faltan muestras en gen/samples/{d}/png (./srsync.sh pull o "
-                             "rsync de unas pocas desde el clúster)")
-        panels.append((Image.open(files[0]).convert("RGB"), name))
+            raise SystemExit(f"faltan muestras en gen/samples/{d}/png: genera con "
+                             "src/gen/sample_lora.py / make_inpaint.py / make_copypaste.py")
+        panels.append((Image.open(files[0]).convert("RGB"), name.format(tgt=tgt, bg=bg)))
     for ax, (im, name) in zip(axes[1], panels):
         ax.imshow(square(im))
         ax.set_title(name, fontsize=6.5, pad=2)

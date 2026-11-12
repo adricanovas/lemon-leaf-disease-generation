@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Fig. dosis-respuesta (Cotonet, LOCO C5) y transferencia a la cola (LeafMiner, Aphid).
 
-Entrada: results/tables/synth_dose.csv (src/gen/summarise_synth.py).
+Entradas: results/tables/synth_dose.csv (src/gen/summarise_synth.py) y
+          results/tables/controls.csv (src/gen/control_analysis.py). Ningún número está escrito a mano.
 Salida:  <paper>/figures/dose_tail.pdf y results/figures/dose_tail.png
 
 (a) recall de Cotonet frente a la fracción de imágenes NO Cotonet de C5 predichas como Cotonet,
     r=1, media ± sd de 10 semillas, en el único fold con Cotonet en test (LOCO C5); entrada
     results/tables/controls.csv (src/gen/control_analysis.py). El recall solo engaña: el 62 %
     del test de C5 es Cotonet y un modelo que lo predice todo como Cotonet tiene recall 1.
-(b) recall de la clase objetivo a r=1 en LeafMiner (5 folds) y Aphid (3 folds), donantes
+(b) recall de la clase objetivo a r=1 en LeafMiner y Aphid (folds LOCO con la clase en test), donantes
     sin la campaña de test; la raya negra es el modelo sólo-real (r=0), el mismo para las
     tres armas y calculado como en src/gen/eval_sweep.py (filas r=0, media por fold y semilla). Barras: media,
     bigotes: sd sobre folds x semillas.
@@ -24,8 +25,6 @@ import pandas as pd
 
 from style import ARMS, COL_W, INK, MUTED, TABLES, save, setup
 
-DOSE_ARMS = ["copiar-pegar hojas reales", "inpainting (fondo real)",
-             "difusión (recortes de hoja)", "difusión (encuadre completo)"]
 TAIL_ARMS = ["copiar-pegar hojas reales", "remuestreo de reales", "mixup"]
 # panel (a): stem de controls.csv -> (etiqueta, color, marcador, desplazamiento x/y en pt, ha)
 SCATTER = {
@@ -72,15 +71,24 @@ def main() -> None:
     ax_a.set_ylim(-0.03, 1.08)
     ax_a.set_xlabel("non-Cotonet C5 test images predicted as Cotonet")
     ax_a.set_ylabel("Cotonet recall")
-    ax_a.text(0.02, 0.06, "real only: recall 0, no false positives", fontsize=6.0, color=MUTED)
-    ax_a.plot([0], [0], marker="x", color=MUTED, ms=4, ls="none")
+    # modelo sólo-real (r=0), del mismo CSV: media sobre todas sus semillas y armas
+    c0 = pd.read_csv(args.controls)
+    c0 = c0[c0.ratio == 0.0]
+    x0 = (c0.fp_to_target / (c0.n_test - c0.n_target)).mean()
+    y0 = c0.target_recall.mean()
+    ax_a.plot([x0], [y0], marker="x", color=MUTED, ms=4, ls="none")
+    ax_a.annotate(f"real only ($r$=0): recall {y0:.2f}, false alarms {x0:.2f}", (x0, y0),
+                  xytext=(5, 8), textcoords="offset points", fontsize=6.0, color=MUTED)
+    print(f"  real only: recall {y0:.3f}  fpr {x0:.3f}")
     ax_a.set_title("(a) Cotonet, C5 held out, $r$=1: recall vs. false alarms", loc="left")
 
     # (b) cola: r=1 frente a sólo-real, por brazo
     loco = d[d.protocol.str.startswith("loco")]
+    n_folds = {}
     width = 0.24
     for i, (cls, cname) in enumerate(TAIL):
         sub = loco[loco.target == cls]
+        n_folds[cls] = sub.fold.nunique()
         # misma línea base que src/gen/eval_sweep.py: todas las filas r=0, media por (fold, semilla)
         base = sub[sub.ratio == 0.0].groupby(["fold", "seed"]).target_recall.mean().mean()
         half = 1.5 * width + 0.06
@@ -97,7 +105,7 @@ def main() -> None:
             ax_b.errorbar(x, r1.mean(), yerr=r1.std(), color=INK, lw=0, elinewidth=0.6,
                           capsize=1.5, zorder=3)
     print()
-    ax_b.set_xticks(range(len(TAIL)), [f"{n} ({'5' if c == 'LeafMiner' else '3'} LOCO folds)"
+    ax_b.set_xticks(range(len(TAIL)), [f"{n} ({n_folds[c]} LOCO folds)"
                                        for c, n in TAIL])
     ax_b.set_ylabel("target-class recall")
     ax_b.set_ylim(0, 1.0)

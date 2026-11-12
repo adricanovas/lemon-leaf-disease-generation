@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=lld-cola
 #SBATCH --partition=gpuMin
-#SBATCH --chdir=/slurm/home/adriancr/lemon-leaf-disease-generation
 #SBATCH --gres=gpu:nvidia_l4:1
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
 #SBATCH --time=01:15:00
 #SBATCH --array=0-23
-#SBATCH --output=/slurm/home/adriancr/lemon-leaf-disease-generation/logs/%x_%A_%a.out
+#SBATCH --output=logs/%x_%A_%a.out
 # Clases de la cola: 24 tareas = (LeafMiner 5 folds + Aphid 3 folds) x 3 armas
 # (copiar-pegar sin fuga, remuestreo de reales, mixup). Entrena ResNet18 en GPU.
 source jobs/common_prelude.sh

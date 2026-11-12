@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=lld-lorasmoke
 #SBATCH --partition=gpuUltra
-#SBATCH --chdir=/slurm/home/adriancr/lemon-leaf-disease-generation
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=32G
 #SBATCH --time=00:15:00
-#SBATCH --output=/slurm/home/adriancr/lemon-leaf-disease-generation/logs/%x-%j.out
+#SBATCH --output=logs/%x-%j.out
 #SBATCH --mail-type=FAIL
 # Prueba de humo del stack de generación: 20 pasos de LoRA SDXL sobre Cotonet.
 # Valida en una sola pasada: diffusers+peft+transformers, VAE, dos text encoders,

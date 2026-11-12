@@ -45,10 +45,6 @@ corregido con Holm dentro de cada tabla. Mínimo p alcanzable con n=10: 0,002.
 | copiar-pegar hojas reales | C2 | 0.526 | 0.103 | -0.423 |
 | copiar-pegar hojas reales | C3 | 0.337 | 0.034 | -0.303 |
 | copiar-pegar hojas reales | C4 | 0.442 | 0.392 | -0.050 |
-| inpainting (fondo real) | C1 | 0.241 | 0.222 | -0.020 |
-| inpainting (fondo real) | C2 | 0.526 | 0.081 | -0.445 |
-| inpainting (fondo real) | C3 | 0.341 | 0.033 | -0.307 |
-| inpainting (fondo real) | C4 | 0.448 | 0.396 | -0.053 |
 
 ## El protocolo de la literatura no distingue nada (5-fold aleatorio, Cotonet)
 

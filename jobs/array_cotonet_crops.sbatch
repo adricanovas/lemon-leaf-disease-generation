@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=lld-cropsreal
 #SBATCH --partition=gpuMin
-#SBATCH --chdir=/slurm/home/adriancr/lemon-leaf-disease-generation
 #SBATCH --gres=gpu:nvidia_l4:1
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
 #SBATCH --time=01:15:00
 #SBATCH --array=0-4
-#SBATCH --output=/slurm/home/adriancr/lemon-leaf-disease-generation/logs/%x_%A_%a.out
+#SBATCH --output=logs/%x_%A_%a.out
 # Difusión de recortes medida en su propio dominio: reales recortados (--real-crops).
 # Sin esto la comparación mezcla frames reales con recortes sintéticos y mide el salto de
 # dominio, no la calidad del generador. Entrena ResNet18 en GPU.

@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=lld-smoke
 #SBATCH --partition=gpuUltra
-#SBATCH --chdir=/slurm/home/adriancr/lemon-leaf-disease-generation
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=32G
 #SBATCH --time=00:20:00
-#SBATCH --output=/slurm/home/adriancr/lemon-leaf-disease-generation/logs/%x-%j.out
+#SBATCH --output=logs/%x-%j.out
 # Humo de las tres armas nuevas (repeat, mixup, synth --synth-per-fold) antes de encolar
 # el barrido: 1 época, 1 fold, 8 sintéticas. Sale con error si algo no escribe su CSV.
 source jobs/common_prelude.sh

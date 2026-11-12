@@ -47,42 +47,18 @@ copiar-pegar hojas reales,LeafMiner,loco:C5,0.0,10,0.1273,0.0601,0.3416,0.0285,0
 copiar-pegar hojas reales,LeafMiner,loco:C5,0.5,10,0.1523,0.0714,0.3524,0.078,0.5333,0.0703
 copiar-pegar hojas reales,LeafMiner,loco:C5,1.0,10,0.1196,0.0831,0.298,0.098,0.6,0.1405
 copiar-pegar hojas reales,LeafMiner,loco:C5,2.0,10,0.1493,0.0729,0.3207,0.1016,0.5333,0.0703
-difusión (encuadre completo),Cotonet,loco:C1,0.0,10,0.2451,0.0723,0.2348,0.079,,
-difusión (encuadre completo),Cotonet,loco:C1,1.0,10,0.2176,0.0457,0.2527,0.0454,,
-difusión (encuadre completo),Cotonet,loco:C2,0.0,10,0.5103,0.0781,0.2025,0.0286,,
-difusión (encuadre completo),Cotonet,loco:C2,1.0,10,0.4838,0.0904,0.2059,0.0281,,
-difusión (encuadre completo),Cotonet,loco:C3,0.0,10,0.3354,0.0807,0.3126,0.038,,
-difusión (encuadre completo),Cotonet,loco:C3,1.0,10,0.283,0.1565,0.2978,0.0961,,
-difusión (encuadre completo),Cotonet,loco:C4,0.0,10,0.4433,0.0224,0.2957,0.0349,,
-difusión (encuadre completo),Cotonet,loco:C4,1.0,10,0.4477,0.0184,0.3148,0.0223,,
 difusión (encuadre completo),Cotonet,loco:C5,0.0,10,0.1248,0.0563,0.3507,0.0618,0.0,0.0
 difusión (encuadre completo),Cotonet,loco:C5,0.25,10,0.6399,0.014,0.529,0.0366,0.9982,0.0037
 difusión (encuadre completo),Cotonet,loco:C5,0.5,10,0.6361,0.0064,0.5069,0.0608,1.0,0.0
 difusión (encuadre completo),Cotonet,loco:C5,1.0,10,0.6322,0.0023,0.504,0.0315,1.0,0.0
 difusión (encuadre completo),Cotonet,loco:C5,2.0,10,0.6325,0.0023,0.5189,0.0414,1.0,0.0
 difusión (encuadre completo),Cotonet,loco:C5,4.0,10,0.6331,0.0025,0.5203,0.0516,1.0,0.0
-"difusión (encuadre, 3k pasos)",Cotonet,loco:C1,0.0,10,0.2431,0.0687,0.2269,0.066,,
-"difusión (encuadre, 3k pasos)",Cotonet,loco:C1,1.0,10,0.2157,0.0577,0.2416,0.064,,
-"difusión (encuadre, 3k pasos)",Cotonet,loco:C2,0.0,10,0.5235,0.0695,0.207,0.0221,,
-"difusión (encuadre, 3k pasos)",Cotonet,loco:C2,1.0,10,0.477,0.092,0.2009,0.0264,,
-"difusión (encuadre, 3k pasos)",Cotonet,loco:C3,0.0,10,0.3367,0.0953,0.3149,0.0605,,
-"difusión (encuadre, 3k pasos)",Cotonet,loco:C3,1.0,10,0.278,0.1497,0.3003,0.088,,
-"difusión (encuadre, 3k pasos)",Cotonet,loco:C4,0.0,10,0.4416,0.0271,0.2973,0.0355,,
-"difusión (encuadre, 3k pasos)",Cotonet,loco:C4,1.0,10,0.4468,0.0301,0.3116,0.0295,,
 "difusión (encuadre, 3k pasos)",Cotonet,loco:C5,0.0,10,0.1262,0.0572,0.3341,0.0462,0.0,0.0
 "difusión (encuadre, 3k pasos)",Cotonet,loco:C5,0.25,10,0.6634,0.0395,0.5443,0.0672,0.9973,0.0056
 "difusión (encuadre, 3k pasos)",Cotonet,loco:C5,0.5,10,0.6468,0.0318,0.5282,0.0342,1.0,0.0
 "difusión (encuadre, 3k pasos)",Cotonet,loco:C5,1.0,10,0.6433,0.0236,0.5089,0.058,1.0,0.0
 "difusión (encuadre, 3k pasos)",Cotonet,loco:C5,2.0,10,0.6366,0.0123,0.4997,0.0453,1.0,0.0
 "difusión (encuadre, 3k pasos)",Cotonet,loco:C5,4.0,10,0.641,0.0195,0.5089,0.037,1.0,0.0
-difusión (recortes de hoja),Cotonet,loco:C1,0.0,10,0.2569,0.0787,0.2542,0.0836,,
-difusión (recortes de hoja),Cotonet,loco:C1,1.0,10,0.2078,0.0628,0.2354,0.0641,,
-difusión (recortes de hoja),Cotonet,loco:C2,0.0,10,0.5123,0.062,0.1994,0.0266,,
-difusión (recortes de hoja),Cotonet,loco:C2,1.0,10,0.5278,0.0855,0.2209,0.0402,,
-difusión (recortes de hoja),Cotonet,loco:C3,0.0,10,0.3613,0.0929,0.3283,0.0543,,
-difusión (recortes de hoja),Cotonet,loco:C3,1.0,10,0.3122,0.1803,0.317,0.1036,,
-difusión (recortes de hoja),Cotonet,loco:C4,0.0,10,0.4452,0.0301,0.3091,0.0384,,
-difusión (recortes de hoja),Cotonet,loco:C4,1.0,10,0.4564,0.0205,0.3181,0.0222,,
 difusión (recortes de hoja),Cotonet,loco:C5,0.0,10,0.124,0.0627,0.343,0.0388,0.0,0.0
 difusión (recortes de hoja),Cotonet,loco:C5,0.25,10,0.3848,0.2013,0.4421,0.0718,0.4102,0.3066
 difusión (recortes de hoja),Cotonet,loco:C5,0.5,10,0.524,0.1188,0.4509,0.1117,0.6551,0.131
@@ -91,28 +67,12 @@ difusión (recortes de hoja),Cotonet,loco:C5,2.0,10,0.4678,0.1862,0.4845,0.125,0
 difusión (recortes de hoja),Cotonet,loco:C5,4.0,10,0.4788,0.1678,0.4919,0.1011,0.6036,0.2205
 difusión (recortes de hoja),Cotonet,random5,0.0,50,0.9601,0.0073,0.8336,0.021,1.0,0.0
 difusión (recortes de hoja),Cotonet,random5,1.0,50,0.9587,0.0064,0.8311,0.0221,1.0,0.0
-"difusión (recortes, reales recortados)",Cotonet,loco:C1,0.0,10,0.402,0.0553,0.3982,0.0566,,
-"difusión (recortes, reales recortados)",Cotonet,loco:C1,1.0,10,0.382,0.0405,0.3732,0.0396,,
-"difusión (recortes, reales recortados)",Cotonet,loco:C2,0.0,10,0.5182,0.0809,0.3914,0.0566,,
-"difusión (recortes, reales recortados)",Cotonet,loco:C2,1.0,10,0.5015,0.0579,0.4198,0.0341,,
-"difusión (recortes, reales recortados)",Cotonet,loco:C3,0.0,10,0.4706,0.0748,0.3931,0.0557,,
-"difusión (recortes, reales recortados)",Cotonet,loco:C3,1.0,10,0.4658,0.0393,0.4124,0.0309,,
-"difusión (recortes, reales recortados)",Cotonet,loco:C4,0.0,10,0.4181,0.0243,0.3447,0.028,,
-"difusión (recortes, reales recortados)",Cotonet,loco:C4,1.0,10,0.4247,0.0223,0.3473,0.023,,
 "difusión (recortes, reales recortados)",Cotonet,loco:C5,0.0,10,0.276,0.0201,0.4945,0.0477,0.0,0.0
 "difusión (recortes, reales recortados)",Cotonet,loco:C5,0.25,10,0.6644,0.065,0.6879,0.0505,0.6571,0.1055
 "difusión (recortes, reales recortados)",Cotonet,loco:C5,0.5,10,0.6906,0.0652,0.7004,0.0458,0.7062,0.0916
 "difusión (recortes, reales recortados)",Cotonet,loco:C5,1.0,10,0.6831,0.1038,0.6624,0.0802,0.6996,0.1768
 "difusión (recortes, reales recortados)",Cotonet,loco:C5,2.0,10,0.6768,0.1048,0.6666,0.0773,0.6812,0.1752
 "difusión (recortes, reales recortados)",Cotonet,loco:C5,4.0,10,0.6801,0.1027,0.6653,0.07,0.6969,0.1699
-inpainting (fondo real),Cotonet,loco:C1,0.0,10,0.2412,0.0745,0.2386,0.0775,,
-inpainting (fondo real),Cotonet,loco:C1,1.0,10,0.2216,0.071,0.2556,0.061,,
-inpainting (fondo real),Cotonet,loco:C2,0.0,10,0.5259,0.0732,0.2092,0.0227,,
-inpainting (fondo real),Cotonet,loco:C2,1.0,10,0.0812,0.0554,0.0859,0.0232,,
-inpainting (fondo real),Cotonet,loco:C3,0.0,10,0.3406,0.0987,0.3125,0.0612,,
-inpainting (fondo real),Cotonet,loco:C3,1.0,10,0.0333,0.0132,0.2219,0.0437,,
-inpainting (fondo real),Cotonet,loco:C4,0.0,10,0.4485,0.0263,0.3101,0.0402,,
-inpainting (fondo real),Cotonet,loco:C4,1.0,10,0.3956,0.0521,0.277,0.04,,
 inpainting (fondo real),Cotonet,loco:C5,0.0,10,0.1182,0.056,0.3488,0.0498,0.0,0.0
 inpainting (fondo real),Cotonet,loco:C5,0.25,10,0.6187,0.0384,0.4974,0.0604,0.9027,0.1123
 inpainting (fondo real),Cotonet,loco:C5,0.5,10,0.6647,0.0427,0.5122,0.0477,0.9809,0.0151

@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=lld-ctrl
 #SBATCH --partition=gpuMin
-#SBATCH --chdir=/slurm/home/adriancr/lemon-leaf-disease-generation
 #SBATCH --gres=gpu:nvidia_l4:1
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
 #SBATCH --time=01:15:00
 #SBATCH --array=0-2
-#SBATCH --output=/slurm/home/adriancr/lemon-leaf-disease-generation/logs/%x_%A_%a.out
+#SBATCH --output=logs/%x_%A_%a.out
 # Controles del montaje: 3 tareas (copiar-pegar real, clase equivocada, inpainting),
 # LOCO C5, r=0 y 1, 10 semillas, predicciones por imagen de todas las semillas.
 source jobs/common_prelude.sh

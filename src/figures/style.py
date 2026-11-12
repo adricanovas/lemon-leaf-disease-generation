@@ -8,13 +8,14 @@ propios, para que la identidad no dependa sólo del color (impresión en gris, d
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import matplotlib as mpl
 
 ROOT = Path(__file__).resolve().parents[2]
 TABLES = ROOT / "results" / "tables"
-PAPER_FIG = ROOT.parent / "Conference-Lemon-imagen-generation" / "figures"
+PAPER_FIG = Path(os.environ.get("PAPER_FIG_DIR", ROOT.parent / "Conference-Lemon-imagen-generation" / "figures"))
 LOCAL_FIG = ROOT / "results" / "figures"
 
 COL_W = 3.5     # ancho de columna IEEEtran (in)

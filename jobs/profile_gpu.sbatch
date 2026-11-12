@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=lld-profile
 #SBATCH --partition=gpuMin
-#SBATCH --chdir=/slurm/home/adriancr/lemon-leaf-disease-generation
 #SBATCH --gres=gpu:nvidia_l4:1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=12G
 #SBATCH --time=00:25:00
-#SBATCH --output=/slurm/home/adriancr/lemon-leaf-disease-generation/logs/%x-%j.out
+#SBATCH --output=logs/%x-%j.out
 # Perfilado de recursos ANTES de encolar el barrido. Mide, sobre el fold C5 y el arma que
 # ya sabemos que funciona (copiar-pegar, r=1):
 #   - coste de construir la caché a 224 px (una sola vez para todos los jobs siguientes)

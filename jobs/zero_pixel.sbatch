@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=lld-zeropx
 #SBATCH --partition=cpu
-#SBATCH --chdir=/slurm/home/adriancr/lemon-leaf-disease-generation
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=1G
 #SBATCH --time=00:15:00
-#SBATCH --output=/slurm/home/adriancr/lemon-leaf-disease-generation/logs/%x-%j.out
+#SBATCH --output=logs/%x-%j.out
 #SBATCH --mail-type=END,FAIL
 # C1-c: clasificador sin píxeles de hoja (metadatos / estadísticas / ambos).
 # No decodifica imagenes: solo metadata.csv y jpeg_quality.csv.

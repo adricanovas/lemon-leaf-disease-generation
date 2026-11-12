@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=lld-v2eval
 #SBATCH --partition=gpuMin
-#SBATCH --chdir=/slurm/home/adriancr/lemon-leaf-disease-generation
 #SBATCH --gres=gpu:nvidia_l4:1
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
 #SBATCH --time=01:45:00
 #SBATCH --array=0-6
-#SBATCH --output=/slurm/home/adriancr/lemon-leaf-disease-generation/logs/%x_%A_%a.out
+#SBATCH --output=logs/%x_%A_%a.out
 # Re-evaluación de las armas de difusión con el LoRA cargado (7 tareas, ver run_task.sh).
 source jobs/common_prelude.sh
 exec 2>&1

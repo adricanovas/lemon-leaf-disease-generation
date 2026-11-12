@@ -5,8 +5,7 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=32G
 #SBATCH --time=00:30:00
-#SBATCH --chdir=/slurm/home/adriancr/lemon-leaf-disease-generation
-#SBATCH --output=/slurm/home/adriancr/lemon-leaf-disease-generation/logs/%x-%j.out
+#SBATCH --output=logs/%x-%j.out
 # Humo: con y sin LoRA, misma semilla. Si la imagen no cambia, sale 1 y la cadena se para.
 source jobs/common_prelude.sh
 exec 2>&1

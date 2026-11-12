@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=lld-leafbgsam
 #SBATCH --partition=cpu
-#SBATCH --chdir=/slurm/home/adriancr/lemon-leaf-disease-generation
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=4G
 #SBATCH --time=00:20:00
-#SBATCH --output=/slurm/home/adriancr/lemon-leaf-disease-generation/logs/%x-%j.out
+#SBATCH --output=logs/%x-%j.out
 #SBATCH --mail-type=END,FAIL
 # C1-e v2: mismo protocolo hoja/fondo pero con las máscaras SAM (deja de ser cota inferior).
 # Depende de que exista masks/leaf/ (job lld-sammask).

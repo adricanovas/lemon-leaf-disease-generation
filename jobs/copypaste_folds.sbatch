@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=lld-cpfolds
 #SBATCH --partition=cpu
-#SBATCH --chdir=/slurm/home/adriancr/lemon-leaf-disease-generation
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
 #SBATCH --time=00:30:00
 #SBATCH --array=0-7
-#SBATCH --output=/slurm/home/adriancr/lemon-leaf-disease-generation/logs/%x-%A_%a.out
+#SBATCH --output=logs/%x-%A_%a.out
 #SBATCH --mail-type=END,FAIL
 # Copiar-pegar SIN fuga de test, un directorio por fold LOCO: las hojas donantes y los
 # fondos excluyen la campaña de test. Lo que no se puede hacer es Cotonet (sólo existe en

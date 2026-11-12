@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=lld-ctrl-gen
 #SBATCH --partition=cpu
-#SBATCH --chdir=/slurm/home/adriancr/lemon-leaf-disease-generation
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=6G
 #SBATCH --time=00:30:00
-#SBATCH --output=/slurm/home/adriancr/lemon-leaf-disease-generation/logs/%x-%j.out
+#SBATCH --output=logs/%x-%j.out
 # Control de montaje de clase equivocada: el MISMO collage que copypaste_cotonet (hojas de
 # C5 sobre fondos de C1-C4, misma geometría y jitter, misma semilla) pero con hojas de
 # Thrips. Si el clasificador reconoce el Cotonet real de C5 entrenado con esto, lo que

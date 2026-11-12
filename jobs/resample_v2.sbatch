@@ -6,8 +6,7 @@
 #SBATCH --mem=48G
 #SBATCH --time=02:00:00
 #SBATCH --array=0-3
-#SBATCH --chdir=/slurm/home/adriancr/lemon-leaf-disease-generation
-#SBATCH --output=/slurm/home/adriancr/lemon-leaf-disease-generation/logs/%x_%A_%a.out
+#SBATCH --output=logs/%x_%A_%a.out
 # Re-muestreo con el LoRA cargado de verdad (lora_util.py). Mismos prompts, pasos, guidance y
 # semillas que la primera tanda; salida en directorios *_v2 para no pisar la tanda inválida.
 #   0 recortes (LoRA cotonet)   1 encuadre 1k   2 encuadre 3k   3 inpainting (LoRA cotonet)

@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=lld-copypaste
 #SBATCH --partition=cpu
-#SBATCH --chdir=/slurm/home/adriancr/lemon-leaf-disease-generation
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=6G
 #SBATCH --time=00:30:00
-#SBATCH --output=/slurm/home/adriancr/lemon-leaf-disease-generation/logs/%x-%j.out
+#SBATCH --output=logs/%x-%j.out
 #SBATCH --mail-type=END,FAIL
 # Baseline no generativo: hojas de Cotonet pegadas sobre fondos de C1-C4.
 source jobs/common_prelude.sh

@@ -1,9 +1,21 @@
-# CPU audit only (no GPU needed)
-numpy>=2.0
-pandas>=2.2
-scikit-learn>=1.5
-pillow>=10.0
-# cluster / generation stack (install separately, needs a GPU)
-# torch>=2.4
-# diffusers>=0.30
-# accelerate, peft
+# Versions used for the paper results (Python 3.12).
+#
+# CPU: audit probes (src/audit/*, except leaf_mask_sam.py and note_cnn.py), result
+# aggregation (src/gen/summarise_synth.py, control_analysis.py, eval_sweep.py) and figures.
+numpy==2.5.3
+pandas==3.0.6
+scipy==1.18.1
+scikit-learn==1.9.1
+pillow==12.3.0
+matplotlib==3.11.2
+
+# GPU: SAM 2 leaf masks, note CNN, SDXL LoRA training/sampling, inpainting and the
+# ResNet-18 evaluation (src/gen/eval_synthetic.py). Install the torch build that matches
+# your CUDA version. SAM 2 is installed from source: https://github.com/facebookresearch/sam2
+torch==2.14.1
+torchvision==0.29.1
+diffusers==0.42.1
+transformers==5.22.2
+peft==0.21.2
+accelerate==1.15.0
+safetensors==0.8.0

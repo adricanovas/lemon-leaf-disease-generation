@@ -1,6 +1,6 @@
 # Preámbulo compartido por los tres jobs de la auditoría C1. Se hace `source`
 # desde cada .sbatch: no lleva líneas #SBATCH, así que no puede romper el parser.
-# Slurm entra con `--chdir` en el directorio del proyecto, así que $PWD es el repo.
+# Submit from the repository root (sbatch jobs/<name>.sbatch), so $PWD is the repo.
 set -euo pipefail
 
 if [ ! -f src/audit/common.py ]; then
@@ -14,7 +14,7 @@ export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-2}"
 export MKL_NUM_THREADS="${SLURM_CPUS_PER_TASK:-2}"
 export OPENBLAS_NUM_THREADS="${SLURM_CPUS_PER_TASK:-2}"
 
-PY="$HOME/envs/jupyter-gpu/bin/python"
+PY="${PY:-python3}"   # set PY=/path/to/python to use another interpreter
 if [ ! -x "$PY" ]; then
   echo "ERROR: no existe el intérprete $PY" >&2
   exit 2

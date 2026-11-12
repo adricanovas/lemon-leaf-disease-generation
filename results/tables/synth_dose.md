@@ -114,31 +114,11 @@ donde su recall aparece en la tabla anterior.
 | Cotonet | copiar-pegar hojas reales | loco:C4 | 0.442 | 0.392 |
 | Cotonet | copiar-pegar hojas reales | loco:C5 | 0.132 | 0.699 |
 | Cotonet | copiar-pegar hojas reales | random5 | 0.960 | 0.960 |
-| Cotonet | difusión (encuadre completo) | loco:C1 | 0.245 | 0.218 |
-| Cotonet | difusión (encuadre completo) | loco:C2 | 0.510 | 0.484 |
-| Cotonet | difusión (encuadre completo) | loco:C3 | 0.335 | 0.283 |
-| Cotonet | difusión (encuadre completo) | loco:C4 | 0.443 | 0.448 |
 | Cotonet | difusión (encuadre completo) | loco:C5 | 0.125 | 0.632 |
-| Cotonet | difusión (encuadre, 3k pasos) | loco:C1 | 0.243 | 0.216 |
-| Cotonet | difusión (encuadre, 3k pasos) | loco:C2 | 0.524 | 0.477 |
-| Cotonet | difusión (encuadre, 3k pasos) | loco:C3 | 0.337 | 0.278 |
-| Cotonet | difusión (encuadre, 3k pasos) | loco:C4 | 0.442 | 0.447 |
 | Cotonet | difusión (encuadre, 3k pasos) | loco:C5 | 0.126 | 0.643 |
-| Cotonet | difusión (recortes de hoja) | loco:C1 | 0.257 | 0.208 |
-| Cotonet | difusión (recortes de hoja) | loco:C2 | 0.512 | 0.528 |
-| Cotonet | difusión (recortes de hoja) | loco:C3 | 0.361 | 0.312 |
-| Cotonet | difusión (recortes de hoja) | loco:C4 | 0.445 | 0.456 |
 | Cotonet | difusión (recortes de hoja) | loco:C5 | 0.124 | 0.446 |
 | Cotonet | difusión (recortes de hoja) | random5 | 0.960 | 0.959 |
-| Cotonet | difusión (recortes, reales recortados) | loco:C1 | 0.402 | 0.382 |
-| Cotonet | difusión (recortes, reales recortados) | loco:C2 | 0.518 | 0.502 |
-| Cotonet | difusión (recortes, reales recortados) | loco:C3 | 0.471 | 0.466 |
-| Cotonet | difusión (recortes, reales recortados) | loco:C4 | 0.418 | 0.425 |
 | Cotonet | difusión (recortes, reales recortados) | loco:C5 | 0.276 | 0.683 |
-| Cotonet | inpainting (fondo real) | loco:C1 | 0.241 | 0.222 |
-| Cotonet | inpainting (fondo real) | loco:C2 | 0.526 | 0.081 |
-| Cotonet | inpainting (fondo real) | loco:C3 | 0.341 | 0.033 |
-| Cotonet | inpainting (fondo real) | loco:C4 | 0.448 | 0.396 |
 | Cotonet | inpainting (fondo real) | loco:C5 | 0.118 | 0.643 |
 | Cotonet | inpainting (fondo real) | random5 | 0.960 | 0.957 |
 | LeafMiner | copiar-pegar hojas reales | loco:C1 | 0.233 | 0.320 |
