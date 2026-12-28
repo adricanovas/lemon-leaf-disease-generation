@@ -2,10 +2,9 @@
 # Rebuild every paper figure (PNG) from the raw experiment outputs. No figure is edited by hand,
 # no plotted number is typed in the code and no intermediate CSV is written for the figures:
 #
-#   results/tables/dose_*.csv      (one CSV per sweep task, written by src/gen/eval_synthetic.py)
 #   results/preds/preds_*.csv      (per-image predictions, eval_synthetic.py --dump-preds)
-#     -> src/figures/fig_dose_tail.py  (Fig. dose_tail; aggregates in memory with
-#        summarise_synth.load_dose and control_analysis.load_controls)
+#     -> src/figures/fig_recall_fa.py  (Fig. recall_fa; aggregates in memory with
+#        control_analysis.load_controls)
 #   Lemon/ + masks/leaf/ + results/tables/{note_boxes,segmentation_stats}.csv + gen/samples/
 #     -> src/figures/fig_examples.py   (Fig. examples)
 #
@@ -18,5 +17,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 PY=${PY:-python3}
 
-"$PY" src/figures/fig_dose_tail.py
+"$PY" src/figures/fig_recall_fa.py
 "$PY" src/figures/fig_examples.py
+
+# Table of the tail classes per held-out campaign (results/preds_tail/ -> results/tables/)
+"$PY" src/gen/tail_by_campaign.py
